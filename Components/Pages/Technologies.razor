@@ -1,0 +1,36 @@
+@page "/technologies"
+
+<PageTitle>Technologies - VisonTechs</PageTitle>
+
+<section class="page-head">
+    <div class="container">
+        <h1>Technologies We Use</h1>
+        <p class="lead">Proven, modern tools for dependable software.</p>
+    </div>
+</section>
+
+<section class="container section">
+    <div class="grid">
+        @foreach (var t in _tech)
+        {
+            <div class="card">
+                <h3>@t.Name</h3>
+                <p>@t.Text</p>
+            </div>
+        }
+    </div>
+</section>
+
+@code {
+    private record Tech(string Name, string Text);
+
+    private readonly Tech[] _tech =
+    {
+        new("ASP.NET Core", "High-performance, cross-platform backend for web apps and APIs."),
+        new("Blazor", "Rich interactive web UIs built with C# instead of JavaScript."),
+        new("Angular", "Structured, scalable single-page applications."),
+        new("SQL Server", "Enterprise-grade relational database."),
+        new("Entity Framework Core", "Productive data access and migrations."),
+        new("REST APIs", "Clean, versioned, well-documented service endpoints.")
+    };
+}

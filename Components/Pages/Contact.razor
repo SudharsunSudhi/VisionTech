@@ -1,0 +1,105 @@
+@page "/contact"
+@inject IContactService ContactService
+
+<PageTitle>Contact - VisonTechs</PageTitle>
+
+<section class="page-head">
+    <div class="container">
+        <h1>Contact Us</h1>
+        <p class="lead">Tell us about your project and we'll be in touch.</p>
+    </div>
+</section>
+
+<section class="container section narrow">
+    @if (_sent)
+    {
+        <div class="alert success">
+            <strong>Thank you!</strong> Your message has been received. We'll reply soon.
+        </div>
+        <button class="btn btn-ghost-dark" @onclick="Reset">Send another message</button>
+    }
+    else
+    {
+        <EditForm Model="_model" OnValidSubmit="SubmitAsync" FormName="contact" class="form">
+            <DataAnnotationsValidator />
+
+            <div class="field">
+                <label for="name">Name</label>
+                <InputText id="name" @bind-Value="_model.Name" />
+                <ValidationMessage For="() => _model.Name" />
+            </div>
+
+            <div class="field">
+                <label for="email">Email</label>
+                <InputText id="email" type="email" @bind-Value="_model.Email" />
+                <ValidationMessage For="() => _model.Email" />
+            </div>
+
+            <div class="field">
+                <label for="company">Company (optional)</label>
+                <InputText id="company" @bind-Value="_model.Company" />
+            </div>
+
+            <div class="field">
+                <label for="service">Service needed</label>
+                <InputSelect id="service" @bind-Value="_model.Service">
+                    <option value="">-- Select --</option>
+                    <option>Custom Software</option>
+                    <option>Web Application</option>
+                    <option>API Development</option>
+                    <option>Business Management App</option>
+                    <option>Database / SQL Server</option>
+                    <option>Support &amp; Maintenance</option>
+                </InputSelect>
+                <ValidationMessage For="() => _model.Service" />
+            </div>
+
+            <div class="field">
+                <label for="message">Project details</label>
+                <InputTextArea id="message" rows="6" @bind-Value="_model.Message" />
+                <ValidationMessage For="() => _model.Message" />
+            </div>
+
+            @if (_error is not null)
+            {
+                <div class="alert error">@_error</div>
+            }
+
+            <button class="btn btn-primary" type="submit" disabled="@_busy">
+                @(_busy ? "Sending..." : "Send message")
+            </button>
+        </EditForm>
+    }
+</section>
+
+@code {
+    private ContactMessage _model = new();
+    private bool _sent;
+    private bool _busy;
+    private string? _error;
+
+    private async Task SubmitAsync()
+    {
+        _busy = true;
+        _error = null;
+        try
+        {
+            await ContactService.SaveAsync(_model);
+            _sent = true;
+        }
+        catch
+        {
+            _error = "Sorry, something went wrong. Please try again.";
+        }
+        finally
+        {
+            _busy = false;
+        }
+    }
+
+    private void Reset()
+    {
+        _model = new ContactMessage();
+        _sent = false;
+    }
+}

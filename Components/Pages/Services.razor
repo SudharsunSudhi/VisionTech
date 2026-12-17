@@ -1,0 +1,54 @@
+@page "/services"
+
+<PageTitle>Services - VisonTechs</PageTitle>
+
+<section class="page-head">
+    <div class="container">
+        <h1>Our Services</h1>
+        <p class="lead">End-to-end software development for growing businesses.</p>
+    </div>
+</section>
+
+<section class="container section">
+    <div class="grid two">
+        @foreach (var s in _services)
+        {
+            <div class="card">
+                <h3>@s.Title</h3>
+                <p>@s.Text</p>
+                <ul class="ticks">
+                    @foreach (var p in s.Points)
+                    {
+                        <li>@p</li>
+                    }
+                </ul>
+            </div>
+        }
+    </div>
+</section>
+
+@code {
+    private record Service(string Title, string Text, string[] Points);
+
+    private readonly Service[] _services =
+    {
+        new("Custom Software Development",
+            "We analyse your workflow and build software that fits it perfectly.",
+            new[] { "Requirements & solution design", "Scalable architecture", "Agile delivery with regular demos" }),
+        new("Web Application Development",
+            "Modern web apps and company websites that are fast and easy to use.",
+            new[] { "ASP.NET Core, Blazor & Angular", "Responsive, accessible UI", "Authentication & role-based access" }),
+        new("API Development & Integration",
+            "Robust APIs that power your web, mobile and third-party integrations.",
+            new[] { "RESTful APIs with Swagger/OpenAPI", "Payment, email & SMS integrations", "Secure token-based authentication" }),
+        new("Business Management Applications",
+            "Centralise operations in one reliable system.",
+            new[] { "Inventory, sales & invoicing", "CRM and customer portals", "Dashboards & reports" }),
+        new("Database Design & Optimisation",
+            "A solid data layer on SQL Server.",
+            new[] { "Schema design & migrations", "Query & index tuning", "Backup and recovery planning" }),
+        new("Maintenance & Support",
+            "We stay with you after go-live.",
+            new[] { "Bug fixes & enhancements", "Performance monitoring", "Version upgrades (.NET, Angular)" })
+    };
+}

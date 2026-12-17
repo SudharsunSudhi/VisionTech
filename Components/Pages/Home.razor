@@ -1,0 +1,61 @@
+@page "/"
+
+<PageTitle>VisonTechs - Custom Software &amp; Web Solutions</PageTitle>
+
+<section class="hero">
+    <div class="container hero-inner">
+        <p class="eyebrow">Custom software &bull; Web solutions</p>
+        <h1>We turn your ideas into reliable, user-friendly software.</h1>
+        <p class="lead">
+            VisonTechs builds business applications that help your company grow, using ASP.NET Core,
+            Angular, SQL Server and modern API architecture.
+        </p>
+        <div class="hero-actions">
+            <a class="btn btn-primary" href="contact">Start your project</a>
+            <a class="btn btn-ghost" href="services">Our services</a>
+        </div>
+    </div>
+</section>
+
+<section class="container section">
+    <h2 class="section-title">What we do</h2>
+    <div class="grid">
+        @foreach (var s in _services)
+        {
+            <div class="card">
+                <div class="icon">@s.Icon</div>
+                <h3>@s.Title</h3>
+                <p>@s.Text</p>
+            </div>
+        }
+    </div>
+</section>
+
+<section class="band">
+    <div class="container stats">
+        <div><strong>ASP.NET Core</strong><span>Backend &amp; APIs</span></div>
+        <div><strong>Angular &amp; Blazor</strong><span>Modern front ends</span></div>
+        <div><strong>SQL Server</strong><span>Robust data layer</span></div>
+        <div><strong>End-to-end</strong><span>Idea to deployment</span></div>
+    </div>
+</section>
+
+<section class="container section center">
+    <h2>Ready to build something great?</h2>
+    <p class="muted">Tell us about your idea and we'll get back to you within one business day.</p>
+    <a class="btn btn-primary" href="contact">Contact us</a>
+</section>
+
+@code {
+    private record ServiceItem(string Icon, string Title, string Text);
+
+    private readonly ServiceItem[] _services =
+    {
+        new("🧩", "Custom Software", "Tailor-made applications designed around your processes, not the other way around."),
+        new("🌐", "Web Solutions", "Fast, responsive, secure websites and portals built with ASP.NET Core, Blazor and Angular."),
+        new("🔌", "API Development", "Clean, documented REST APIs and integrations that connect your systems."),
+        new("📊", "Business Management Apps", "ERP, CRM, inventory, billing and reporting tools to run your business."),
+        new("🗄️", "SQL Server & Data", "Database design, optimisation, migrations and reporting."),
+        new("🛠️", "Support & Maintenance", "Ongoing updates, monitoring and improvements after launch.")
+    };
+}

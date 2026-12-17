@@ -1,0 +1,21 @@
+<header class="site-header">
+    <div class="container nav">
+        <a class="brand" href="/">Vison<span>Techs</span></a>
+
+        <button class="nav-toggle" aria-label="Toggle navigation" @onclick="Toggle">☰</button>
+
+        <nav class="@(_open ? "open" : "")">
+            <NavLink href="" Match="NavLinkMatch.All" @onclick="Close">Home</NavLink>
+            <NavLink href="services" @onclick="Close">Services</NavLink>
+            <NavLink href="technologies" @onclick="Close">Technologies</NavLink>
+            <NavLink href="about" @onclick="Close">About</NavLink>
+            <NavLink class="btn btn-primary btn-sm" href="contact" @onclick="Close">Contact us</NavLink>
+        </nav>
+    </div>
+</header>
+
+@code {
+    private bool _open;
+    private void Toggle() => _open = !_open;
+    private void Close() => _open = false;
+}
